@@ -1,0 +1,252 @@
+/* CSS RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: #fafafa;
+    color: #111827;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 8%;
+    background-color: transparent;
+}
+
+.logo img {
+    height: 32px; /* Logo size adjustment */
+    object-fit: contain;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4b5563;
+    font-weight: 500;
+    margin: 0 20px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #4f46e5; /* Premium Indigo Accent */
+}
+
+.btn-text {
+    text-decoration: none;
+    color: #111827;
+    font-weight: 600;
+    margin-right: 25px;
+}
+
+.btn-primary {
+    text-decoration: none;
+    background-color: #111827;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #374151;
+}
+
+/* HERO SECTION */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 8% 100px 8%;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1.1;
+    max-width: 600px;
+}
+
+.badge {
+    background-color: #e0e7ff;
+    color: #4338ca;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.hero-content h1 {
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: #4f46e5;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #4b5563;
+    line-height: 1.6;
+    margin-bottom: 36px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.btn-secondary {
+    text-decoration: none;
+    border: 1px solid #d1d5db;
+    color: #111827;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #f3f4f6;
+}
+
+/* HERO IMAGE WRAPPER (Frame + Box Alignment) */
+.hero-image-container {
+    flex: 0.9;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bg-frame {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+}
+
+.hero-box {
+    position: absolute;
+    width: 75%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    /* Dynamic floating visual effect */
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* GRID / FEATURES SECTION */
+.grid-section {
+    padding: 80px 8%;
+    background-color: #ffffff;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.section-header p {
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.custom-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background: #f9fafb;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid #f3f4f6;
+}
+
+.text-card {
+    flex: 1;
+    padding-right: 20px;
+}
+
+.text-card h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.text-card p {
+    color: #4b5563;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.img-card {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.feature-img {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 40px;
+    background-color: #111827;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN (MOBILE FRIENDLY) */
+@media (max-width: 1024px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 40px;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .hero-image-container {
+        margin-top: 40px;
+        width: 100%;
+    }
+    .custom-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+    .text-card {
+        padding-right: 0;
+    }
+    .nav-links {
+        display: none; /* Mobile pe simple clean look ke liye menu hide kiya */
+    }
+}

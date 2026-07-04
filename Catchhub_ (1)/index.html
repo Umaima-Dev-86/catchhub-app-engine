@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catchhub - Enterprise App Infrastructure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        body { 
+            background: #f8fafc; 
+            color: #0f172a; 
+            overflow-x: hidden; 
+        }
+
+        .glow-bg {
+            position: absolute; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(15, 23, 42, 0.03) 0%, transparent 70%);
+            top: -150px; right: -50px; z-index: -1;
+        }
+
+        /* PREMIUM ULTRA-DARK NAVBAR */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 6%; background: rgba(15, 23, 42, 0.95); /* Dark Slate / Navy Blue Mix */
+            backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            height: 80px; position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-block { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-block img { height: 36px; object-fit: contain; }
+        .logo-block span { font-size: 19px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px; }
+
+        .nav-links { display: flex; gap: 28px; }
+        .nav-links a { text-decoration: none; color: #94a3b8; font-weight: 600; font-size: 14px; transition: 0.2s; }
+        .nav-links a:hover { color: #ffffff; }
+        .nav-links a.active { color: #ffffff; border-bottom: 2px solid #ffffff; padding-bottom: 4px; }
+        
+        .nav-auth { display: flex; align-items: center; gap: 16px; }
+        .btn-secondary-nav { text-decoration: none; color: #cbd5e1; font-weight: 600; font-size: 14px; transition: 0.2s; }
+        .btn-secondary-nav:hover { color: #ffffff; }
+
+        /* BUTTON ENGINE - INDUSTRIAL ULTRA-DARK BOXES */
+        .btn-core {
+            text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+            gap: 8px; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); cursor: pointer; border: none;
+        }
+        .btn-dark-box {
+            background: #0f172a; color: #ffffff;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+        }
+        .btn-dark-box:hover { 
+            background: #1e293b; 
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18); 
+        }
+
+        /* NAVBAR LIGHT CONTRAST BUTTON */
+        .btn-nav-box {
+            background: #ffffff; color: #0f172a;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .btn-nav-box:hover {
+            background: #f1f5f9;
+            transform: translateY(-1px);
+        }
+        
+        .btn-border {
+            background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1;
+        }
+        .btn-border:hover { background: #f8fafc; border-color: #94a3b8; transform: translateY(-1px); }
+
+        /* HERO MODULE WITH LARGE HEADING LOOK */
+        .hero-section {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 80px 6% 100px 6%; gap: 60px; position: relative;
+        }
+        .hero-content { flex: 1.2; max-width: 600px; }
+        .badge {
+            background: #f1f5f9; border: 1px solid #e2e8f0;
+            color: #475569; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;
+            display: inline-block; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .hero-content h1 { 
+            font-size: 68px; 
+            font-weight: 800; 
+            line-height: 1.05; 
+            margin-bottom: 20px; 
+            letter-spacing: -2.5px; 
+            color: #0f172a; 
+        }
+        .hero-content p { font-size: 18px; color: #475569; line-height: 1.6; margin-bottom: 32px; }
+        
+        .hero-action-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+        
+        .store-buttons { display: flex; gap: 12px; border-top: 1px solid #e2e8f0; padding-top: 24px; }
+        .store-buttons a img { height: 40px; object-fit: contain; transition: 0.2s; }
+        .store-buttons a img:hover { transform: translateY(-2px); }
+
+        .hero-image-block { flex: 0.8; display: flex; justify-content: center; position: relative; }
+        .hero-image-block img {
+            width: 100%; max-width: 440px; height: auto; object-fit: contain;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.05));
+        }
+
+        /* PREMIUM DARK INFRASTRUCTURE PARTNER LOGO BLOCK */
+        .brand-section { 
+            text-align: center; 
+            padding: 50px 6%; 
+            background: #0f172a; /* Dark Slate Blue Background */
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .brand-section p { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; font-weight: 700; }
+        .brand-section img { height: 32px; object-fit: contain; opacity: 1; filter: brightness(0) invert(1); } /* Force icon to white overlay */
+
+        /* INTERACTIVE CAPABILITIES AREA */
+        .grid-section { padding: 90px 6%; background: #f8fafc; scroll-margin-top: 90px; }
+        .section-header { text-align: center; max-width: 600px; margin: 0 auto 40px auto; }
+        .section-header h2 { font-size: 36px; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; color: #0f172a; }
+        .section-header p { color: #475569; font-size: 15px; }
+
+        /* DYNAMIC APP TABS */
+        .filter-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 32px; }
+        .tab-btn {
+            background: #ffffff; border: 1px solid #e2e8f0;
+            color: #475569; padding: 10px 20px; border-radius: 6px; font-weight: 600; font-size: 13px;
+            cursor: pointer; transition: all 0.15s ease;
+        }
+        .tab-btn:hover { background: #f1f5f9; color: #0f172a; }
+        .tab-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+
+        .custom-grid {
+            display: flex; align-items: center; justify-content: space-between; gap: 60px;
+            background: #ffffff; padding: 50px; border-radius: 16px; border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+        }
+        .text-card { flex: 1; }
+        .text-card h3 { font-size: 28px; font-weight: 800; margin-bottom: 14px; line-height: 1.25; color: #0f172a; letter-spacing: -0.5px; }
+        .text-card p { color: #475569; font-size: 16px; line-height: 1.6; margin-bottom: 24px; }
+
+        .img-card { flex: 1; display: flex; justify-content: center; position: relative; }
+        .img-card img { width: 100%; max-width: 400px; height: auto; object-fit: contain; }
+
+        /* ULTRA-DARK COMPACT FOOTER */
+        .footer { 
+            background: #0b0f19; 
+            padding: 70px 6% 35px 6%; 
+            border-top: 1px solid rgba(255, 255, 255, 0.05); 
+        }
+        .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; margin-bottom: 40px; }
+        .footer-brand h4 { font-size: 18px; font-weight: 800; margin-bottom: 12px; color: #ffffff; letter-spacing: -0.5px; }
+        .footer-brand p { color: #94a3b8; font-size: 14px; max-width: 280px; line-height: 1.6; }
+        .footer-links-col { display: flex; gap: 60px; }
+        .link-group h5 { color: #cbd5e1; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; font-weight: 700; }
+        .link-group ul { list-style: none; }
+        .link-group ul li { margin-bottom: 10px; }
+        .link-group ul li a { text-decoration: none; color: #94a3b8; font-size: 13px; transition: 0.15s; font-weight: 500; }
+        .link-group ul li a:hover { color: #38bdf8; }
+        
+        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 24px; text-align: center; color: #64748b; font-size: 13px; }
+
+        @media (max-width: 1024px) {
+            .hero-section { flex-direction: column; text-align: center; }
+            .hero-action-row, .store-buttons { justify-content: center; }
+            .hero-image-block { margin-top: 40px; }
+            .custom-grid { flex-direction: column; text-align: center; padding: 35px; }
+            .filter-tabs { flex-wrap: wrap; }
+            .footer-grid { flex-direction: column; }
+            .hero-content h1 { font-size: 48px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <header class="navbar">
+        <a href="#" class="logo-block">
+            <img src="Catchhub/logo.png">
+            <span>Catchhub</span>
+        </a>
+        <nav class="nav-links">
+            <a href="#" class="active">Overview</a>
+            <a href="#features">Features</a>
+            <a href="#footer-anchor">Specs</a>
+        </nav>
+        <div class="nav-auth">
+            <a href="#" class="btn-secondary-nav" onclick="alert('Redirecting to Identity Portal...')">Sign In</a>
+            <a href="#features" class="btn-core btn-nav-box" style="padding: 10px 20px; font-size: 14px;">Start Free</a>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="badge">v2.0 Architecture Operational</div>
+            <h1>The App Engine.</h1>
+            <p>Deploy low-latency ecosystems, manage distributed data synchronization pipelines, and monitor system metrics in real time via a unified framework.</p>
+            
+            <div class="hero-action-row">
+                <button class="btn-core btn-dark-box" onclick="alert('Initializing infrastructure provisioning wizard...')">Deploy Now</button>
+                <button class="btn-core btn-border" onclick="document.getElementById('features').scrollIntoView();">View Demo</button>
+                <button class="btn-core btn-border" onclick="alert('Accessing technical documentation sheets...')">API Docs</button>
+            </div>
+            
+            <div class="store-buttons">
+                <a href="https://www.apple.com/app-store/" target="_blank"><img src="Catchhub/app_store.png" alt="App Store"></a>
+                <a href="https://play.google.com/store" target="_blank"><img src="Catchhub/play_store.png" alt="Play Store"></a>
+            </div>
+        </div>
+        <div class="hero-image-block">
+            <img src="Catchhub/for_screens.png">
+        </div>
+    </section>
+
+    <section class="brand-section">
+        <p>Infrastructure Core Provider</p>
+        <img src="Catchhub/peratude.png">
+    </section>
+
+    <section id="features" class="grid-section">
+        <div class="section-header">
+            <h2>System Architecture</h2>
+            <p>Manage real-time microservices and system telemetry blocks effortlessly.</p>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="switchConsoleTab('metrics', this)">Metrics Center</button>
+            <button class="tab-btn" onclick="switchConsoleTab('feeds', this)">Data Streams</button>
+            <button class="tab-btn" onclick="switchConsoleTab('vectors', this)">Global Mapping</button>
+        </div>
+
+        <div class="custom-grid">
+            <div class="text-card">
+                <h3 id="cardTitle">Real-Time Telemetry Engine</h3>
+                <p id="cardDesc">Streamline contextual pipeline workflows and asset caching layouts with low-latency node synchronization architectures configured for enterprise speed.</p>
+                
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn-core btn-dark-box" onclick="alert('Opening cluster data streams...')">Live Logs</button>
+                    <button class="btn-core btn-border" onclick="alert('Purging operational memory registers...')">Optimize Cache</button>
+                </div>
+            </div>
+            <div class="img-card">
+                <img src="Catchhub/top_screens.png" id="consoleImage">
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer-anchor" class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h4>Catchhub Systems</h4>
+                <p>Enterprise core automation engines designed for high-performance scale.</p>
+            </div>
+            <div class="footer-links-col">
+                <div class="link-group">
+                    <h5>Architecture</h5>
+                    <ul>
+                        <li><a href="#" onclick="alert('Opening core developer schemas...')">Core API</a></li>
+                        <li><a href="#" onclick="alert('Opening system webhook parameters...')">Webhooks</a></li>
+                        <li><a href="#" onclick="alert('Checking network operational uptime...')">System Nodes</a></li>
+                    </ul>
+                </div>
+                <div class="link-group">
+                    <h5>Governance</h5>
+                    <ul>
+                        <li><a href="#" onclick="alert('Accessing technical compliance documentation...')">Security</a></li>
+                        <li><a href="#" onclick="alert('Reviewing active corporate standard SLAs...')">SLA Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Catchhub Network Systems. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchConsoleTab(view, element) {
+            let tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(t => t.classList.remove('active'));
+            element.classList.add('active');
+            
+            let img = document.getElementById('consoleImage');
+            let title = document.getElementById('cardTitle');
+            let desc = document.getElementById('cardDesc');
+            
+            if(view === 'metrics') {
+                img.src = 'Catchhub/top_screens.png';
+                title.innerText = "Real-Time Telemetry Engine";
+                desc.innerText = "Streamline contextual pipeline workflows and asset caching layouts with low-latency node synchronization architectures configured for enterprise speed.";
+            } else if(view === 'feeds') {
+                img.src = 'Catchhub/sec_screens.png';
+                title.innerText = "Synchronized Cluster Feeds";
+                desc.innerText = "Dynamically populate distributed system cards, manage isolated webhook payloads, and scale cross-platform notifications securely.";
+            } else if(view === 'vectors') {
+                img.src = 'Catchhub/thhh_screens.png';
+                title.innerText = "Distributed Layer Graphics";
+                desc.innerText = "Orchestrate responsive interface elements and map frame-independent UI grids seamlessly across complex visual computing layouts.";
+            }
+        }
+    </script>
+
+</body>
+</html>
